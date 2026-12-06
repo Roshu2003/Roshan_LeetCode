@@ -4,23 +4,25 @@ public:
         int time = 0;
         y++;
         while(y > 0){
-            int adult = min(x,4);
-            int child = min(y,8);
-            int rem = 12 - adult - child;
-            x -= adult;
-            y -= child;
-
-            if(x > 0 && rem > 0){
-                int give = min(x,rem);
-                x -= give;
-                rem -= give;
+            int c = 12;
+            if(x >= 4){
+                c -= 4;
+                x -= 4;
             }
-            if(y > 0 && rem > 0){
-                int give = min(y,rem);
-                y -= give;
-                rem -= give;
+            else{
+                c -= x;
+                x = 0;
             }
-            if(y == 0)return time;
+            if(y >= 8){
+                if(c >= y)return time;
+                y -= c;
+                c = 0;
+            }
+            else{
+                if(c >= y)return time;
+                y -= c;
+                c = 0;
+            }
             time += 5;
         }
         return 0;
