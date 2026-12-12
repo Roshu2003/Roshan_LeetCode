@@ -1,13 +1,17 @@
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
-        long long ans = INT_MIN;
-        int n = nums.size();
-        sort(nums.begin(),nums.end());
-        ans = max(ans,nums[0] * 1LL * nums[1] * 1LL * (-100000));
-        ans = max(ans,nums[0] * 1LL * nums[n - 1] * 1LL * (-100000));
-        ans = max(ans,nums[0] * 1LL * nums[1] * 1LL * (100000));
-        ans = max(ans,nums[n - 2] * 1LL * nums[n - 1]* 1LL * (100000));
-        return ans;
+        int max1 = 0,max2 = 0;
+        for(auto it : nums){
+            int x = abs(it);
+            if(x > max1){
+                max2 = max1;
+                max1 = x;
+            }
+            else if(x > max2){
+                max2 = x;
+            }
+        }
+        return 1LL * max1 * max2 * 100000LL;
     }
 };
