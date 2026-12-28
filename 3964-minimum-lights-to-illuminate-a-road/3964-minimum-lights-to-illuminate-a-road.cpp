@@ -13,7 +13,6 @@ public:
         for(auto i = 1; i < n + 1; i++){
             pre[i] += pre[i - 1];
         }
-        // for(auto it : pre)cout<<it<<" ";
         int ans = 0;
         int cnt = 0;
         for(int i = 0; i < pre.size() - 1; i++){
